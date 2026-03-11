@@ -1,0 +1,420 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  TOSCA Test Sheet Unit (.tsu) - E-Commerce Application Test Suite
+  Exported from Tricentis Tosca Commander
+  Application Under Test: Demo E-Commerce Web Store
+  URL: https://demo-store.example.com
+-->
+<TestSheet xmlns="http://www.tricentis.com/tosca/testsheet"
+           Version="16.0"
+           ExportDate="2026-03-10T10:30:00"
+           Name="ECommerce_Regression_Suite">
+
+  <!-- ============================================================ -->
+  <!-- MODULES: Reusable UI element definitions (like Page Objects)  -->
+  <!-- ============================================================ -->
+  <Modules>
+
+    <!-- LOGIN PAGE MODULE -->
+    <Module Name="LoginPage" TechnicalType="HtmlDocument">
+      <Attribute Name="Url" Value="https://demo-store.example.com/login" />
+      <ModuleAttribute Name="UsernameField" TechnicalType="HtmlInputText">
+        <Property Name="id" Value="username" />
+        <Property Name="type" Value="text" />
+        <Property Name="placeholder" Value="Enter your email" />
+      </ModuleAttribute>
+      <ModuleAttribute Name="PasswordField" TechnicalType="HtmlInputPassword">
+        <Property Name="id" Value="password" />
+        <Property Name="type" Value="password" />
+        <Property Name="placeholder" Value="Enter your password" />
+      </ModuleAttribute>
+      <ModuleAttribute Name="LoginButton" TechnicalType="HtmlButton">
+        <Property Name="id" Value="btn-login" />
+        <Property Name="text" Value="Sign In" />
+      </ModuleAttribute>
+      <ModuleAttribute Name="ErrorMessage" TechnicalType="HtmlDiv">
+        <Property Name="class" Value="error-message" />
+        <Property Name="id" Value="login-error" />
+      </ModuleAttribute>
+      <ModuleAttribute Name="RememberMeCheckbox" TechnicalType="HtmlInputCheckbox">
+        <Property Name="id" Value="remember-me" />
+      </ModuleAttribute>
+      <ModuleAttribute Name="ForgotPasswordLink" TechnicalType="HtmlLink">
+        <Property Name="text" Value="Forgot Password?" />
+        <Property Name="href" Value="/forgot-password" />
+      </ModuleAttribute>
+    </Module>
+
+    <!-- HOME PAGE MODULE -->
+    <Module Name="HomePage" TechnicalType="HtmlDocument">
+      <Attribute Name="Url" Value="https://demo-store.example.com/home" />
+      <ModuleAttribute Name="WelcomeMessage" TechnicalType="HtmlHeading">
+        <Property Name="id" Value="welcome-msg" />
+        <Property Name="tag" Value="h1" />
+      </ModuleAttribute>
+      <ModuleAttribute Name="SearchBox" TechnicalType="HtmlInputText">
+        <Property Name="id" Value="search-input" />
+        <Property Name="placeholder" Value="Search products..." />
+      </ModuleAttribute>
+      <ModuleAttribute Name="SearchButton" TechnicalType="HtmlButton">
+        <Property Name="id" Value="search-btn" />
+        <Property Name="text" Value="Search" />
+      </ModuleAttribute>
+      <ModuleAttribute Name="CartIcon" TechnicalType="HtmlLink">
+        <Property Name="id" Value="cart-icon" />
+        <Property Name="class" Value="nav-cart" />
+      </ModuleAttribute>
+      <ModuleAttribute Name="CartCount" TechnicalType="HtmlSpan">
+        <Property Name="id" Value="cart-count" />
+        <Property Name="class" Value="badge" />
+      </ModuleAttribute>
+      <ModuleAttribute Name="ProfileDropdown" TechnicalType="HtmlButton">
+        <Property Name="id" Value="profile-dropdown" />
+      </ModuleAttribute>
+      <ModuleAttribute Name="LogoutLink" TechnicalType="HtmlLink">
+        <Property Name="id" Value="logout-link" />
+        <Property Name="text" Value="Logout" />
+      </ModuleAttribute>
+    </Module>
+
+    <!-- PRODUCT PAGE MODULE -->
+    <Module Name="ProductPage" TechnicalType="HtmlDocument">
+      <Attribute Name="Url" Value="https://demo-store.example.com/products" />
+      <ModuleAttribute Name="ProductName" TechnicalType="HtmlHeading">
+        <Property Name="id" Value="product-title" />
+        <Property Name="tag" Value="h2" />
+      </ModuleAttribute>
+      <ModuleAttribute Name="ProductPrice" TechnicalType="HtmlSpan">
+        <Property Name="id" Value="product-price" />
+        <Property Name="class" Value="price-tag" />
+      </ModuleAttribute>
+      <ModuleAttribute Name="QuantityInput" TechnicalType="HtmlInputText">
+        <Property Name="id" Value="quantity" />
+        <Property Name="type" Value="number" />
+      </ModuleAttribute>
+      <ModuleAttribute Name="AddToCartButton" TechnicalType="HtmlButton">
+        <Property Name="id" Value="add-to-cart" />
+        <Property Name="text" Value="Add to Cart" />
+      </ModuleAttribute>
+      <ModuleAttribute Name="SuccessMessage" TechnicalType="HtmlDiv">
+        <Property Name="class" Value="success-toast" />
+        <Property Name="id" Value="success-msg" />
+      </ModuleAttribute>
+    </Module>
+
+    <!-- CART PAGE MODULE -->
+    <Module Name="CartPage" TechnicalType="HtmlDocument">
+      <Attribute Name="Url" Value="https://demo-store.example.com/cart" />
+      <ModuleAttribute Name="CartItemsList" TechnicalType="HtmlTable">
+        <Property Name="id" Value="cart-items" />
+      </ModuleAttribute>
+      <ModuleAttribute Name="TotalPrice" TechnicalType="HtmlSpan">
+        <Property Name="id" Value="total-price" />
+        <Property Name="class" Value="cart-total" />
+      </ModuleAttribute>
+      <ModuleAttribute Name="CheckoutButton" TechnicalType="HtmlButton">
+        <Property Name="id" Value="checkout-btn" />
+        <Property Name="text" Value="Proceed to Checkout" />
+      </ModuleAttribute>
+      <ModuleAttribute Name="RemoveItemButton" TechnicalType="HtmlButton">
+        <Property Name="class" Value="remove-item" />
+        <Property Name="text" Value="Remove" />
+      </ModuleAttribute>
+      <ModuleAttribute Name="EmptyCartMessage" TechnicalType="HtmlDiv">
+        <Property Name="id" Value="empty-cart-msg" />
+        <Property Name="text" Value="Your cart is empty" />
+      </ModuleAttribute>
+    </Module>
+
+    <!-- CHECKOUT PAGE MODULE -->
+    <Module Name="CheckoutPage" TechnicalType="HtmlDocument">
+      <Attribute Name="Url" Value="https://demo-store.example.com/checkout" />
+      <ModuleAttribute Name="FirstNameField" TechnicalType="HtmlInputText">
+        <Property Name="id" Value="first-name" />
+        <Property Name="placeholder" Value="First Name" />
+      </ModuleAttribute>
+      <ModuleAttribute Name="LastNameField" TechnicalType="HtmlInputText">
+        <Property Name="id" Value="last-name" />
+        <Property Name="placeholder" Value="Last Name" />
+      </ModuleAttribute>
+      <ModuleAttribute Name="AddressField" TechnicalType="HtmlInputText">
+        <Property Name="id" Value="address" />
+        <Property Name="placeholder" Value="Street Address" />
+      </ModuleAttribute>
+      <ModuleAttribute Name="CityField" TechnicalType="HtmlInputText">
+        <Property Name="id" Value="city" />
+        <Property Name="placeholder" Value="City" />
+      </ModuleAttribute>
+      <ModuleAttribute Name="ZipCodeField" TechnicalType="HtmlInputText">
+        <Property Name="id" Value="zipcode" />
+        <Property Name="placeholder" Value="ZIP Code" />
+      </ModuleAttribute>
+      <ModuleAttribute Name="PlaceOrderButton" TechnicalType="HtmlButton">
+        <Property Name="id" Value="place-order-btn" />
+        <Property Name="text" Value="Place Order" />
+      </ModuleAttribute>
+      <ModuleAttribute Name="OrderConfirmation" TechnicalType="HtmlDiv">
+        <Property Name="id" Value="order-confirmation" />
+        <Property Name="class" Value="confirmation-box" />
+      </ModuleAttribute>
+      <ModuleAttribute Name="OrderNumber" TechnicalType="HtmlSpan">
+        <Property Name="id" Value="order-number" />
+      </ModuleAttribute>
+    </Module>
+
+  </Modules>
+
+  <!-- ============================================================ -->
+  <!-- TEST DATA: Data sets used across test cases                   -->
+  <!-- ============================================================ -->
+  <TestData>
+    <DataSet Name="ValidCredentials">
+      <Parameter Name="Username" Value="testuser@example.com" />
+      <Parameter Name="Password" Value="Test@12345" />
+    </DataSet>
+    <DataSet Name="InvalidCredentials">
+      <Parameter Name="Username" Value="invalid@example.com" />
+      <Parameter Name="Password" Value="WrongPassword" />
+    </DataSet>
+    <DataSet Name="ProductData">
+      <Parameter Name="ProductName" Value="Wireless Bluetooth Headphones" />
+      <Parameter Name="Quantity" Value="2" />
+      <Parameter Name="ExpectedPrice" Value="$49.99" />
+    </DataSet>
+    <DataSet Name="ShippingInfo">
+      <Parameter Name="FirstName" Value="John" />
+      <Parameter Name="LastName" Value="Doe" />
+      <Parameter Name="Address" Value="123 Test Street" />
+      <Parameter Name="City" Value="Testville" />
+      <Parameter Name="ZipCode" Value="12345" />
+    </DataSet>
+    <DataSet Name="SearchData">
+      <Parameter Name="SearchTerm" Value="Headphones" />
+    </DataSet>
+  </TestData>
+
+  <!-- ============================================================ -->
+  <!-- TEST CASES: The actual test scenarios                         -->
+  <!-- ============================================================ -->
+  <TestCases>
+
+    <!-- TEST CASE 1: Successful Login -->
+    <TestCase Name="TC001_Successful_Login"
+              Description="Verify user can login with valid credentials"
+              Priority="High"
+              Status="Active">
+      <TestSteps>
+        <TestStep Order="1" Module="LoginPage" Action="Navigate"
+                  Description="Open the login page">
+          <ActionDetail Type="Navigate" Target="Url" />
+        </TestStep>
+        <TestStep Order="2" Module="LoginPage" Action="Input"
+                  Description="Enter valid username">
+          <ActionDetail Type="Fill" Target="UsernameField" Value="{ValidCredentials.Username}" />
+        </TestStep>
+        <TestStep Order="3" Module="LoginPage" Action="Input"
+                  Description="Enter valid password">
+          <ActionDetail Type="Fill" Target="PasswordField" Value="{ValidCredentials.Password}" />
+        </TestStep>
+        <TestStep Order="4" Module="LoginPage" Action="Click"
+                  Description="Click the login button">
+          <ActionDetail Type="Click" Target="LoginButton" />
+        </TestStep>
+        <TestStep Order="5" Module="HomePage" Action="Verify"
+                  Description="Verify welcome message is displayed">
+          <ActionDetail Type="VerifyVisible" Target="WelcomeMessage" />
+        </TestStep>
+      </TestSteps>
+    </TestCase>
+
+    <!-- TEST CASE 2: Failed Login with Invalid Credentials -->
+    <TestCase Name="TC002_Failed_Login_Invalid_Credentials"
+              Description="Verify error message on invalid login attempt"
+              Priority="High"
+              Status="Active">
+      <TestSteps>
+        <TestStep Order="1" Module="LoginPage" Action="Navigate"
+                  Description="Open the login page">
+          <ActionDetail Type="Navigate" Target="Url" />
+        </TestStep>
+        <TestStep Order="2" Module="LoginPage" Action="Input"
+                  Description="Enter invalid username">
+          <ActionDetail Type="Fill" Target="UsernameField" Value="{InvalidCredentials.Username}" />
+        </TestStep>
+        <TestStep Order="3" Module="LoginPage" Action="Input"
+                  Description="Enter invalid password">
+          <ActionDetail Type="Fill" Target="PasswordField" Value="{InvalidCredentials.Password}" />
+        </TestStep>
+        <TestStep Order="4" Module="LoginPage" Action="Click"
+                  Description="Click the login button">
+          <ActionDetail Type="Click" Target="LoginButton" />
+        </TestStep>
+        <TestStep Order="5" Module="LoginPage" Action="Verify"
+                  Description="Verify error message is displayed">
+          <ActionDetail Type="VerifyVisible" Target="ErrorMessage" />
+        </TestStep>
+      </TestSteps>
+    </TestCase>
+
+    <!-- TEST CASE 3: Search and Add Product to Cart -->
+    <TestCase Name="TC003_Search_And_Add_To_Cart"
+              Description="Search for a product and add it to shopping cart"
+              Priority="Medium"
+              Status="Active">
+      <TestSteps>
+        <TestStep Order="1" Module="LoginPage" Action="Navigate"
+                  Description="Open the login page">
+          <ActionDetail Type="Navigate" Target="Url" />
+        </TestStep>
+        <TestStep Order="2" Module="LoginPage" Action="Input"
+                  Description="Enter username">
+          <ActionDetail Type="Fill" Target="UsernameField" Value="{ValidCredentials.Username}" />
+        </TestStep>
+        <TestStep Order="3" Module="LoginPage" Action="Input"
+                  Description="Enter password">
+          <ActionDetail Type="Fill" Target="PasswordField" Value="{ValidCredentials.Password}" />
+        </TestStep>
+        <TestStep Order="4" Module="LoginPage" Action="Click"
+                  Description="Click login">
+          <ActionDetail Type="Click" Target="LoginButton" />
+        </TestStep>
+        <TestStep Order="5" Module="HomePage" Action="Input"
+                  Description="Enter search term">
+          <ActionDetail Type="Fill" Target="SearchBox" Value="{SearchData.SearchTerm}" />
+        </TestStep>
+        <TestStep Order="6" Module="HomePage" Action="Click"
+                  Description="Click search button">
+          <ActionDetail Type="Click" Target="SearchButton" />
+        </TestStep>
+        <TestStep Order="7" Module="ProductPage" Action="Verify"
+                  Description="Verify product is found">
+          <ActionDetail Type="VerifyVisible" Target="ProductName" />
+        </TestStep>
+        <TestStep Order="8" Module="ProductPage" Action="Input"
+                  Description="Set quantity">
+          <ActionDetail Type="Fill" Target="QuantityInput" Value="{ProductData.Quantity}" />
+        </TestStep>
+        <TestStep Order="9" Module="ProductPage" Action="Click"
+                  Description="Add product to cart">
+          <ActionDetail Type="Click" Target="AddToCartButton" />
+        </TestStep>
+        <TestStep Order="10" Module="ProductPage" Action="Verify"
+                  Description="Verify success message">
+          <ActionDetail Type="VerifyVisible" Target="SuccessMessage" />
+        </TestStep>
+      </TestSteps>
+    </TestCase>
+
+    <!-- TEST CASE 4: Complete Checkout Flow -->
+    <TestCase Name="TC004_Complete_Checkout"
+              Description="End-to-end checkout flow from cart to order confirmation"
+              Priority="High"
+              Status="Active">
+      <TestSteps>
+        <TestStep Order="1" Module="LoginPage" Action="Navigate"
+                  Description="Open the login page">
+          <ActionDetail Type="Navigate" Target="Url" />
+        </TestStep>
+        <TestStep Order="2" Module="LoginPage" Action="Input"
+                  Description="Enter username">
+          <ActionDetail Type="Fill" Target="UsernameField" Value="{ValidCredentials.Username}" />
+        </TestStep>
+        <TestStep Order="3" Module="LoginPage" Action="Input"
+                  Description="Enter password">
+          <ActionDetail Type="Fill" Target="PasswordField" Value="{ValidCredentials.Password}" />
+        </TestStep>
+        <TestStep Order="4" Module="LoginPage" Action="Click"
+                  Description="Click login">
+          <ActionDetail Type="Click" Target="LoginButton" />
+        </TestStep>
+        <TestStep Order="5" Module="HomePage" Action="Click"
+                  Description="Go to cart">
+          <ActionDetail Type="Click" Target="CartIcon" />
+        </TestStep>
+        <TestStep Order="6" Module="CartPage" Action="Verify"
+                  Description="Verify cart has items">
+          <ActionDetail Type="VerifyVisible" Target="CartItemsList" />
+        </TestStep>
+        <TestStep Order="7" Module="CartPage" Action="Click"
+                  Description="Proceed to checkout">
+          <ActionDetail Type="Click" Target="CheckoutButton" />
+        </TestStep>
+        <TestStep Order="8" Module="CheckoutPage" Action="Input"
+                  Description="Enter first name">
+          <ActionDetail Type="Fill" Target="FirstNameField" Value="{ShippingInfo.FirstName}" />
+        </TestStep>
+        <TestStep Order="9" Module="CheckoutPage" Action="Input"
+                  Description="Enter last name">
+          <ActionDetail Type="Fill" Target="LastNameField" Value="{ShippingInfo.LastName}" />
+        </TestStep>
+        <TestStep Order="10" Module="CheckoutPage" Action="Input"
+                  Description="Enter address">
+          <ActionDetail Type="Fill" Target="AddressField" Value="{ShippingInfo.Address}" />
+        </TestStep>
+        <TestStep Order="11" Module="CheckoutPage" Action="Input"
+                  Description="Enter city">
+          <ActionDetail Type="Fill" Target="CityField" Value="{ShippingInfo.City}" />
+        </TestStep>
+        <TestStep Order="12" Module="CheckoutPage" Action="Input"
+                  Description="Enter zip code">
+          <ActionDetail Type="Fill" Target="ZipCodeField" Value="{ShippingInfo.ZipCode}" />
+        </TestStep>
+        <TestStep Order="13" Module="CheckoutPage" Action="Click"
+                  Description="Place order">
+          <ActionDetail Type="Click" Target="PlaceOrderButton" />
+        </TestStep>
+        <TestStep Order="14" Module="CheckoutPage" Action="Verify"
+                  Description="Verify order confirmation">
+          <ActionDetail Type="VerifyVisible" Target="OrderConfirmation" />
+        </TestStep>
+        <TestStep Order="15" Module="CheckoutPage" Action="Verify"
+                  Description="Verify order number is shown">
+          <ActionDetail Type="VerifyVisible" Target="OrderNumber" />
+        </TestStep>
+      </TestSteps>
+    </TestCase>
+
+    <!-- TEST CASE 5: Logout Functionality -->
+    <TestCase Name="TC005_User_Logout"
+              Description="Verify user can successfully logout"
+              Priority="Medium"
+              Status="Active">
+      <TestSteps>
+        <TestStep Order="1" Module="LoginPage" Action="Navigate"
+                  Description="Open the login page">
+          <ActionDetail Type="Navigate" Target="Url" />
+        </TestStep>
+        <TestStep Order="2" Module="LoginPage" Action="Input"
+                  Description="Enter username">
+          <ActionDetail Type="Fill" Target="UsernameField" Value="{ValidCredentials.Username}" />
+        </TestStep>
+        <TestStep Order="3" Module="LoginPage" Action="Input"
+                  Description="Enter password">
+          <ActionDetail Type="Fill" Target="PasswordField" Value="{ValidCredentials.Password}" />
+        </TestStep>
+        <TestStep Order="4" Module="LoginPage" Action="Click"
+                  Description="Click login">
+          <ActionDetail Type="Click" Target="LoginButton" />
+        </TestStep>
+        <TestStep Order="5" Module="HomePage" Action="Verify"
+                  Description="Verify home page loaded">
+          <ActionDetail Type="VerifyVisible" Target="WelcomeMessage" />
+        </TestStep>
+        <TestStep Order="6" Module="HomePage" Action="Click"
+                  Description="Open profile menu">
+          <ActionDetail Type="Click" Target="ProfileDropdown" />
+        </TestStep>
+        <TestStep Order="7" Module="HomePage" Action="Click"
+                  Description="Click logout">
+          <ActionDetail Type="Click" Target="LogoutLink" />
+        </TestStep>
+        <TestStep Order="8" Module="LoginPage" Action="Verify"
+                  Description="Verify redirected to login page">
+          <ActionDetail Type="VerifyVisible" Target="LoginButton" />
+        </TestStep>
+      </TestSteps>
+    </TestCase>
+
+  </TestCases>
+
+</TestSheet>

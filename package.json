@@ -1,0 +1,28 @@
+{
+  "name": "tosca-to-playwright",
+  "version": "1.0.0",
+  "description": "Convert Tricentis TOSCA .TSU files to Playwright tests with Page Object Model",
+  "main": "src/index.js",
+  "bin": {
+    "tosca2pw": "./src/index.js"
+  },
+  "scripts": {
+    "convert": "node src/index.js",
+    "convert:sample": "node src/index.js --input samples/sample-ecommerce.tsu --output output",
+    "test:generated": "npx playwright test --config=output/playwright.config.js",
+    "clean": "rm -rf output"
+  },
+  "dependencies": {
+    "chalk": "^4.1.2",
+    "commander": "^11.1.0",
+    "fast-xml-parser": "^4.3.2",
+    "fs-extra": "^11.2.0",
+    "inquirer": "^8.2.6",
+    "ora": "^5.4.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.40.0"
+  },
+  "keywords": ["tosca", "playwright", "migration", "test-automation", "pom"],
+  "license": "MIT"
+}
